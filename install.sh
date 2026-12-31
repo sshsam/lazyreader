@@ -1,13 +1,15 @@
 #!/bin/sh
 # Adds Lazy Reader to the GNOME app grid for the current user. No root needed.
-# Run "./install.sh --remove" to uninstall.
+# Run "sh install.sh --remove" to uninstall.
 set -eu
-id=io.github.lazyreader.LazyReader
+id=io.github.sshsam.LazyReader
+old=io.github.lazyreader.LazyReader  # the name used before the first release
 share="${XDG_DATA_HOME:-$HOME/.local/share}"
 app="$share/lazyreader"
 desktop="$share/applications/$id.desktop"
 icon="$share/icons/hicolor/scalable/apps/$id.svg"
 command="$HOME/.local/bin/lazyreader"
+rm -f "$share/applications/$old.desktop" "$share/icons/hicolor/scalable/apps/$old.svg"
 
 if [ "${1:-}" = "--remove" ]; then
     rm -f "$desktop" "$icon" "$command" \

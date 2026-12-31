@@ -16,7 +16,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 from documents import PATTERNS, read_document
 from speech import Reader, Synthesizer, split_sentences
 
-APP_ID = "io.github.lazyreader.LazyReader"
+APP_ID = "io.github.sshsam.LazyReader"
 SETTINGS = Path(GLib.get_user_config_dir()) / "lazyreader" / "settings.json"
 SHORTCUTS = [
     ("Play or pause", "play", ["<Control>space"]),
@@ -430,6 +430,8 @@ class Window(Adw.ApplicationWindow):
 
     def _show_about(self):
         Adw.AboutDialog(application_name="Lazy Reader", application_icon=APP_ID, version="1.0",
+                        website="https://github.com/sshsam/lazyreader",
+                        license_type=Gtk.License.MIT_X11,
                         comments="Reads text aloud. Free, offline and private.").present(self)
 
 

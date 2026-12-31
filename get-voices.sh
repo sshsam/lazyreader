@@ -1,7 +1,7 @@
 #!/bin/sh
 # Downloads the Piper speech engine and English voices. Needed once; reading stays offline.
-#   ./get-voices.sh                       the default English voices
-#   ./get-voices.sh en_GB-alba-medium     any English voice from the list at
+#   sh get-voices.sh                       the default English voices
+#   sh get-voices.sh en_GB-alba-medium     any English voice from the list at
 #                                         https://rhasspy.github.io/piper-samples/
 set -eu
 engine=https://github.com/rhasspy/piper/releases/download/2023.11.14-2
